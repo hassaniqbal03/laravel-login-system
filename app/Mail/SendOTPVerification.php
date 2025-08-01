@@ -3,7 +3,6 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -30,7 +29,7 @@ class SendOTPVerification extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'emails.otp',  // ✅ Correct view path
+            view: 'emails.otp',  //  Correct view path
             with: [
                 'otp' => $this->otp
             ],

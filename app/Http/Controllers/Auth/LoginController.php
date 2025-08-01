@@ -27,7 +27,7 @@ class LoginController extends Controller
     $user = User::where('email', $request->email)->first();
 
     if ($user && Hash::check($request->password, $user->password)) {
-        // ✅ Store session data with last active
+        //  Store session data with last active
         session([
             'user_id' => $user->id,
             'user_last_active' => now()
@@ -35,14 +35,14 @@ class LoginController extends Controller
 
         Auth::login($user);
 
-        // ✅ Log login info
+        //  Log login info
         LoginLog::create([
             'user_id' => $user->id,
             'ip_address' => $request->ip(),
             'user_agent' => $request->userAgent(),
         ]);
 
-        // ✅ Update last login timestamp
+        //  Update last login timestamp
         $user->update(['last_login_at' => now()]);
 
         return redirect()->route('user.dashboard');

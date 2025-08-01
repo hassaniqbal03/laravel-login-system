@@ -10,8 +10,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AdminAuthController extends Controller
 {
-    // Ab is property ki zaroorat nahi hai.
-    // private $jwtKey = 'supersecretkey!change-this'; // move to .env
+ 
 
     public function showLoginForm()
     {

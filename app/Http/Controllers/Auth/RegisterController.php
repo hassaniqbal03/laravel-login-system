@@ -14,7 +14,7 @@ use PhpParser\Node\NullableType;
 
 class RegisterController extends Controller
 {
-    // 📄 Show registration form
+    //  Show registration form
     public function showRegisterForm()
     {
         return view('auth.register');
