@@ -68,6 +68,6 @@ class AdminAuthController extends Controller
         return redirect()
             ->route('admin.login.form')
             ->with('success', 'Logged out!')
-            ->cookie('admin_token', '', -1); // expire the cookie
+            ->cookie('admin_token', '', -1); // expire the cookies
     }
 }
